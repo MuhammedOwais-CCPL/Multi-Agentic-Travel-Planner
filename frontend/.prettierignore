@@ -1,0 +1,8 @@
+# Generated / vendored output that Prettier should not touch.
+.next/
+node_modules/
+out/
+coverage/
+package-lock.json
+next-env.d.ts
+src/components/ui/

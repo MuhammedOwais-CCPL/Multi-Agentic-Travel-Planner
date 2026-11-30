@@ -1,0 +1,6 @@
+# Local-only override (not committed): native PostgreSQL already owns 5432 on
+# this machine, so expose the container's Postgres on 5433 instead.
+services:
+  postgres:
+    ports: !override
+      - "5433:5432"

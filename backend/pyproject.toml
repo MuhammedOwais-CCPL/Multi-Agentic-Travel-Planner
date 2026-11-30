@@ -1,0 +1,97 @@
+# ---------------------------------------------------------------------------
+# Backend project definition (Poetry).
+#
+# Purpose:   Declare dependencies, dev tooling, and tool configuration for the
+#            AI Travel Planner FastAPI backend.
+# Notes:     Sprint 1.1 establishes the foundation only — no business logic,
+#            models, or endpoints are implemented yet. Runtime libraries for
+#            the persistence layer (SQLAlchemy / Alembic / asyncpg) are declared
+#            now so future sprints can build on a ready foundation.
+# ---------------------------------------------------------------------------
+[tool.poetry]
+name = "travel-planner-backend"
+version = "0.1.0"
+description = "FastAPI backend for the AI Travel Planner multi-agent platform"
+authors = ["AI Travel Planner Team"]
+readme = "README.md"
+packages = [{ include = "app" }]
+
+[tool.poetry.dependencies]
+python = "^3.11"
+fastapi = "^0.118.0"
+uvicorn = { extras = ["standard"], version = "^0.37.0" }
+pydantic = "^2.11.0"
+pydantic-settings = "^2.7.0"
+# Persistence foundation (configured this sprint, used in later sprints).
+sqlalchemy = { extras = ["asyncio"], version = "^2.0.36" }
+alembic = "^1.14.0"
+asyncpg = "^0.30.0"
+email-validator = "^2.2.0"
+argon2-cffi = "^23.1.0"
+pyjwt = "^2.10.0"
+slowapi = "^0.1.9"
+langgraph = "^1.2.7"
+langchain-core = "^1.4.8"
+google-genai = "^2.10.0"
+pinecone = "^9.1.0"
+# Travel-provider HTTP clients + response caching (Sprint 2.5).
+httpx = "^0.28.0"
+redis = "^5.2.0"
+
+[tool.poetry.group.dev.dependencies]
+ruff = "^0.14.0"
+black = "^25.9.0"
+mypy = "^1.18.0"
+pytest = "^8.4.0"
+pytest-asyncio = "^1.2.0"
+aiosqlite = "^0.20.0"
+
+[build-system]
+requires = ["poetry-core>=1.9.0"]
+build-backend = "poetry.core.masonry.api"
+
+# ---------------------------------------------------------------------------
+# Ruff — linting (fast, replaces flake8/isort).
+# ---------------------------------------------------------------------------
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["app", "tests"]
+
+[tool.ruff.lint]
+# E/W: pycodestyle, F: pyflakes, I: isort, N: pep8-naming,
+# UP: pyupgrade, B: bugbear, ASYNC: async pitfalls.
+select = ["E", "W", "F", "I", "N", "UP", "B", "ASYNC"]
+
+[tool.ruff.lint.per-file-ignores]
+# Base exception class intentionally uses the "Exception" suffix (concrete
+# subclasses use "Error"). Allow that idiom here only.
+"app/exceptions/base.py" = ["N818"]
+# Provider is an intentional ABC *marker* base: it has no shared abstract methods
+# (each domain provider adds its own), but inheriting ABC gives subclasses the
+# ABCMeta needed to enforce their @abstractmethods.
+"app/integrations/shared/base.py" = ["B024"]
+
+# ---------------------------------------------------------------------------
+# Black — formatting (single source of truth for code style).
+# ---------------------------------------------------------------------------
+[tool.black]
+line-length = 100
+target-version = ["py311"]
+
+# ---------------------------------------------------------------------------
+# Mypy — static type checking.
+# ---------------------------------------------------------------------------
+[tool.mypy]
+python_version = "3.11"
+warn_unused_configs = true
+warn_return_any = true
+disallow_untyped_defs = true
+plugins = ["pydantic.mypy"]
+
+# ---------------------------------------------------------------------------
+# Pytest.
+# ---------------------------------------------------------------------------
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"

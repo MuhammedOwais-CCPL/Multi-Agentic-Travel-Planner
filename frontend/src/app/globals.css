@@ -1,0 +1,419 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+/* Dark is the only theme (forced app-wide). Surfaces are tuned to the same
+   "Midnight Passport" navy the cinematic pages hardcode (#060b16 background,
+   ~#0d1526 cards) so token-based pages (Budget/Memory/Settings/Saved) sit on the
+   exact same palette as the glass pages — no more half-dark/half-light drift. */
+.dark {
+  --background: oklch(0.13 0.024 258); /* deep navy ≈ #060b16 */
+  --foreground: oklch(0.985 0.003 250);
+  --card: oklch(0.19 0.028 258); /* raised navy ≈ #0d1526 */
+  --card-foreground: oklch(0.985 0.003 250);
+  --popover: oklch(0.19 0.028 258);
+  --popover-foreground: oklch(0.985 0.003 250);
+  --primary: oklch(0.95 0.004 250);
+  --primary-foreground: oklch(0.2 0.03 258);
+  --secondary: oklch(0.25 0.03 258);
+  --secondary-foreground: oklch(0.985 0.003 250);
+  --muted: oklch(0.25 0.03 258);
+  --muted-foreground: oklch(0.72 0.02 250);
+  --accent: oklch(0.25 0.03 258);
+  --accent-foreground: oklch(0.985 0.003 250);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 14%);
+  --ring: oklch(0.7 0.085 215); /* brand steel-cyan → visible focus rings */
+  --chart-1: oklch(0.83 0.08 200);
+  --chart-2: oklch(0.72 0.13 162);
+  --chart-3: oklch(0.84 0.13 86);
+  --chart-4: oklch(0.7 0.085 215);
+  --chart-5: oklch(0.65 0.12 300);
+  --sidebar: oklch(0.16 0.026 258); /* a touch darker than cards for depth */
+  --sidebar-foreground: oklch(0.985 0.003 250);
+  --sidebar-primary: oklch(0.7 0.085 215);
+  --sidebar-primary-foreground: oklch(0.2 0.03 258);
+  --sidebar-accent: oklch(0.26 0.03 258);
+  --sidebar-accent-foreground: oklch(0.985 0.003 250);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.7 0.085 215);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+/* ===========================================================================
+   Brand system — "Midnight Passport"
+   Luxury-travel palette: deep navy + warm white, with gold, emerald and soft
+   cyan accents. Tokens are intentionally named the same as before so existing
+   landing classes (from-teal / via-brand / to-violet) inherit the new look.
+   No bright blue, purple, or neon.
+   =========================================================================== */
+@theme {
+  --color-brand: oklch(0.7 0.085 215); /* refined steel-cyan (not neon blue) */
+  --color-brand-foreground: oklch(0.98 0 0);
+  --color-teal: oklch(0.83 0.08 200); /* soft cyan */
+  --color-violet: oklch(0.72 0.13 162); /* remapped → emerald */
+  --color-gold: oklch(0.84 0.13 86); /* warm gold */
+  --color-emerald: oklch(0.72 0.13 162);
+  --color-cyan: oklch(0.83 0.08 200);
+  --color-navy: oklch(0.28 0.06 250);
+  --color-ink: oklch(0.17 0.035 255);
+  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
+
+  /* Global type scale — bumped +4px per step from Tailwind's defaults so no text
+     anywhere on the site is smaller than ~16px. Every `text-xs/sm/base/lg/...`
+     utility across all pages reads from these tokens, so this single override
+     enlarges the entire website's copy at once. Line-heights are unitless ratios
+     and scale proportionally with the new sizes. */
+  --text-xs: 1.125rem; /* 12 → 18 */
+  --text-xs--line-height: 1.4;
+  --text-sm: 1.25rem; /* 14 → 20 */
+  --text-sm--line-height: 1.45;
+  --text-base: 1.375rem; /* 16 → 22 */
+  --text-base--line-height: 1.5;
+  --text-lg: 1.5rem; /* 18 → 24 */
+  --text-lg--line-height: 1.5;
+  --text-xl: 1.625rem; /* 20 → 26 */
+  --text-xl--line-height: 1.45;
+  --text-2xl: 1.875rem; /* 24 → 30 */
+  --text-2xl--line-height: 1.35;
+  --text-3xl: 2.25rem; /* 30 → 36 */
+  --text-3xl--line-height: 1.25;
+  --text-4xl: 2.625rem; /* 36 → 42 */
+  --text-4xl--line-height: 1.15;
+  --text-5xl: 3.375rem; /* 48 → 54 */
+  --text-5xl--line-height: 1.1;
+  --text-6xl: 4.125rem; /* 60 → 66 */
+  --text-6xl--line-height: 1.05;
+  --text-7xl: 4.875rem; /* 72 → 78 */
+  --text-7xl--line-height: 1;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+  ::selection {
+    background-color: color-mix(in oklch, var(--color-brand) 45%, transparent);
+    color: white;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer components {
+  /* Aurora gradient text for headline accents. */
+  .text-gradient {
+    background-image: linear-gradient(
+      105deg,
+      var(--color-teal) 0%,
+      var(--color-brand) 48%,
+      var(--color-violet) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Frosted glass surface for cards, nav, and the product mock. */
+  .glass {
+    background-color: color-mix(in oklch, white 5%, transparent);
+    border: 1px solid color-mix(in oklch, white 9%, transparent);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+
+  /* Subtle blueprint grid, fades out toward the edges via mask. */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, color-mix(in oklch, white 6%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in oklch, white 6%, transparent) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+
+  /* Thin gradient hairline used to separate sections. */
+  .rule-gradient {
+    height: 1px;
+    background-image: linear-gradient(
+      to right,
+      transparent,
+      color-mix(in oklch, white 14%, transparent),
+      transparent
+    );
+  }
+}
+
+@layer components {
+  /* Stronger frosted panel for the floating nav + search + agent cards. */
+  .glass-panel {
+    background-color: color-mix(in oklch, white 7%, transparent);
+    border: 1px solid color-mix(in oklch, white 12%, transparent);
+    backdrop-filter: blur(22px) saturate(120%);
+    -webkit-backdrop-filter: blur(22px) saturate(120%);
+    box-shadow:
+      0 1px 0 0 color-mix(in oklch, white 14%, transparent) inset,
+      0 24px 60px -20px rgb(0 0 0 / 0.6);
+  }
+
+  /* Warm-white → gold → emerald → cyan headline accent. */
+  .text-aurora {
+    background-image: linear-gradient(
+      105deg,
+      oklch(0.96 0.02 90) 0%,
+      var(--color-gold) 38%,
+      var(--color-emerald) 70%,
+      var(--color-cyan) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Airport departure-board style numerals/labels. */
+  .tabular {
+    font-feature-settings: "tnum" 1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Solid navy card surface — the token-page counterpart to .glass, for content
+     that shouldn't be translucent (forms, breakdowns, timelines). */
+  .surface {
+    background-color: color-mix(in oklch, white 4%, var(--card));
+    border: 1px solid color-mix(in oklch, white 8%, transparent);
+    box-shadow: 0 18px 48px -28px rgb(0 0 0 / 0.55);
+  }
+
+  /* Consistent, accessible keyboard focus ring for custom (non-shadcn) controls
+     — chips, tabs, icon buttons that use bare focus:outline-none. Outline (not
+     ring) so it never disturbs layout or gets clipped by overflow-hidden. */
+  .focus-ring {
+    outline: none;
+  }
+  .focus-ring:focus-visible {
+    outline: 2px solid color-mix(in oklch, var(--color-brand) 85%, transparent);
+    outline-offset: 2px;
+    border-radius: inherit;
+  }
+}
+
+@layer utilities {
+  /* Animated conic ring used behind the brand mark / accents. */
+  .animate-spin-slow {
+    animation: spin 18s linear infinite;
+  }
+
+  /* Slow cinematic zoom (Ken Burns) for hero photography. */
+  .animate-kenburns {
+    animation: kenburns 24s ease-in-out infinite alternate;
+  }
+
+  /* Gentle vertical float for cards / accents. */
+  .animate-floaty {
+    animation: floaty 7s ease-in-out infinite;
+  }
+
+  /* Soft breathing glow for the search border / aura. */
+  .animate-glow {
+    animation: glowpulse 4.5s ease-in-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-spin-slow,
+    .animate-kenburns,
+    .animate-floaty,
+    .animate-glow {
+      animation: none;
+    }
+  }
+}
+
+@keyframes kenburns {
+  0% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.16) translate3d(-1.5%, -2%, 0);
+  }
+}
+
+/* Indeterminate progress: a segment sweeps across the track while an agent is
+   actively working (no fabricated percentage). */
+@keyframes progressslide {
+  0% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(340%);
+  }
+}
+
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes glowpulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+/* Flowing dashes along the flight-route arc. */
+@keyframes dash {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+/* A tiny plane flying across the screen, leaving and fading. */
+@keyframes fly-across {
+  0% {
+    transform: translate(-12vw, 8vh) rotate(12deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.85;
+  }
+  88% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate(112vw, -10vh) rotate(12deg);
+    opacity: 0;
+  }
+}
+
+/* Slowly drifting ambient particles. */
+@keyframes drift-up {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.7;
+  }
+  90% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(-120px);
+    opacity: 0;
+  }
+}
+
+@layer utilities {
+  .animate-fly-across {
+    animation: fly-across 22s linear infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .animate-fly-across {
+      animation: none;
+      opacity: 0;
+    }
+  }
+}
